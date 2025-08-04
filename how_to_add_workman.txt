@@ -1,0 +1,44 @@
+Ok hello future Geeth you are probably here because you have reinstalled your OS again and need to manually add support for the goofy keyboard layout you decided to use
+
+This is me trying to remember how I did it the first time:
+
+
+First go to /usr/share/X11/xkb/symbols and edit the 'gb' file. I seem to have added the below section at line 164 (position probably doesn't matter tho)
+
+
+// workman layout by me
+partial alphanumeric_keys
+xkb_symbols "workman" {
+    include "us(workman)"
+
+    name[Group1]="English (UK, Workman)";
+
+
+    key <AE02> { [	    2,	quotedbl,  twosuperior,   NoSymbol	] };
+    key <AE03> { [	    3,	sterling,  threesuperior, NoSymbol	] };
+    key <BKSL> { [ numbersign,	asciitilde	] };
+    key <LSGT> { [  backslash,	bar		] };
+    key <TLDE> { [	grave,	notsign,   bar,           bar		] };
+    key <AE11> {        [     minus,    underscore      ]       };
+    key <AE12> {        [     equal,    plus            ]       };
+    key <AD11> {        [ bracketleft,  braceleft       ]       };
+    key <AD12> {        [ bracketright, braceright      ]       };
+    key <AC11> {        [apostrophe,    at,         dead_circumflex, dead_caron] };
+    
+};
+
+
+I also recall adding a record of this to another file, might be this
+
+/usr/share/X11/xkb/rules/evdev.xml has the following below the entry for "(Dvorak, UK)"
+
+        <variant>
+          <configItem>
+            <name>workman</name>
+            <description>English (UK, Workman)</description>
+          </configItem>
+        </variant>
+
+
+Hopefully that is all that is required
+
