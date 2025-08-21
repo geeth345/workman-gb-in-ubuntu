@@ -1,8 +1,3 @@
-Ok hello future Geeth you are probably here because you have reinstalled your OS again and need to manually add support for the goofy keyboard layout you decided to use
-
-This is me trying to remember how I did it the first time:
-
-
 First go to /usr/share/X11/xkb/symbols and edit the 'gb' file. I seem to have added the below section at line 164 (position probably doesn't matter tho)
 
 
@@ -24,8 +19,9 @@ xkb_symbols "workman" {
     key <AD11> {        [ bracketleft,  braceleft       ]       };
     key <AD12> {        [ bracketright, braceright      ]       };
     key <AC11> {        [apostrophe,    at,         dead_circumflex, dead_caron] };
-    
+    key <CAPS> { [ Caps_Lock ] };
 };
+
 
 
 I also recall adding a record of this to another file, might be this
